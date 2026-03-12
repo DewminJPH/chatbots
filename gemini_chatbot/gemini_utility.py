@@ -3,11 +3,13 @@ from dotenv import load_dotenv
 
 import google.generativeai as genai
 
-# Load the variables from .env
-load_dotenv()
-
-# Get the API key from environment variables
+# Try to get the key from the environment (Streamlit Secrets)
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+
+# If it's not there, try loading the local .env file (for local development)
+if not GOOGLE_API_KEY:
+    load_dotenv()
+    GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
 if GOOGLE_API_KEY:
     genai.configure(api_key=GOOGLE_API_KEY)
