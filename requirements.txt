@@ -1,2 +1,5 @@
 google-generativeai
 python-dotenv
+pillow
+streamlit
+streamlit-option-menu
